@@ -39,3 +39,17 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Agent files
+.agent/
+
+# Scratch/temp files
+scratch/
+tmp_*
+*.pdf
+
+# Local files
+migration.sql
+repair_db.js
+check_admin.js
+test_db*.js

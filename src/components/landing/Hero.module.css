@@ -1,0 +1,138 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 120px 24px 80px;
+  /* Overlay escuro em cima da logo + Gradients azuis e roxos */
+  background: 
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(22,212,255,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(212,39,255,0.15) 0%, transparent 60%),
+    linear-gradient(rgba(10, 10, 15, 0.70), rgba(10, 10, 15, 0.85)), /* Película semi-transparente */
+    url('/hero-bg.png') center/cover no-repeat,
+    var(--bg-dark);
+}
+
+/* Grid decorativa */
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(22,212,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,212,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 40%, transparent 100%);
+}
+
+.orb1 {
+  position: absolute;
+  top: 10%;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(22,212,255,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: glow-pulse 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.orb2 {
+  position: absolute;
+  bottom: 5%;
+  right: -8%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(212,39,255,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: glow-pulse 8s ease-in-out infinite reverse;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  animation: fade-up 0.8s ease both;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(22, 212, 255, 0.08);
+  border: 1px solid rgba(22, 212, 255, 0.25);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.badgeDot {
+  width: 7px;
+  height: 7px;
+  background: var(--accent-blue);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-blue);
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.title {
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  line-height: 1;
+  letter-spacing: 0.06em;
+}
+
+.titleWhite {
+  color: #fff;
+  text-shadow: 0 0 40px rgba(22, 212, 255, 0.2);
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  max-width: 500px;
+  line-height: 1.7;
+}
+
+.bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  max-width: 460px;
+}
+
+.bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.bullet svg { flex-shrink: 0; margin-top: 2px; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .actions { flex-direction: column; align-items: center; }
+  .actions a, .actions button { width: 100%; justify-content: center; }
+}

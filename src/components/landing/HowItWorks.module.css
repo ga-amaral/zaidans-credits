@@ -1,0 +1,75 @@
+.section {
+  padding: 80px 0;
+  background: var(--primary-dark);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  list-style: none;
+  position: relative;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+  position: relative;
+}
+
+.stepNum {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, rgba(22,212,255,0.15), rgba(212,39,255,0.1));
+  border: 1.5px solid rgba(22, 212, 255, 0.35);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  box-shadow: 0 0 20px rgba(22, 212, 255, 0.15);
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.connector {
+  position: absolute;
+  top: 30px;
+  left: calc(50% + 30px);
+  right: calc(-50% + 30px);
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(22,212,255,0.4), rgba(212,39,255,0.2));
+}
+
+.step:last-child .connector { display: none; }
+
+.stepTitle {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.stepDesc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .connector { display: none; }
+  .step { padding: 0; flex-direction: row; text-align: left; gap: 16px; align-items: flex-start; }
+  .stepNum { flex-shrink: 0; margin-bottom: 0; }
+}

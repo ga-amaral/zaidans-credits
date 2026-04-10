@@ -1,7 +1,16 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  /* config options here */
-};
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'supabase.zaidanscredits.com',
+      },
+    ],
+  },
+  // Garantir que estamos no Node.js runtime
+  experimental: {},
+}
 
-export default nextConfig;
+export default nextConfig
